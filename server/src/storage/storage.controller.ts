@@ -1,8 +1,10 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Query } from "@nestjs/common";
-import { ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { Body, Controller, Get, Param, ParseIntPipe, Patch, Query, UseGuards } from "@nestjs/common";
+import { ApiBearerAuth ,ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { GetItemsQueryDto } from "./dto/get-items-query.dto";
 import { UpdateTextFileDto } from "./dto/update-text-file.dto";
 import { StorageService } from "./storage.service";
+import { UpdateFileAdminOnly } from "./dto/update-file-admin-only";
+import { JwtAuthGuard } from "src/auth/jwt-auth.guard";
 
 @Controller("storage")
 @ApiTags("storage")
@@ -51,5 +53,12 @@ export class StorageController {
   @ApiNotFoundResponse({ description: "Файл не найден" })
   updateTextFileContent(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateTextFileDto) {
     return this.storageService.updateTextFileContent(id, dto);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Patch("files/:id/adminOnly")
+  updateFileAdminOnly(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateFileAdminOnly) {
+    return this.storageService.updateFileAdminOnly(id, dto);
   }
 }

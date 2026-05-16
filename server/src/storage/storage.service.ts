@@ -6,6 +6,7 @@ import { UpdateTextFileDto } from "./dto/update-text-file.dto";
 import { FileEntity, FileType } from "./entities/file.entity";
 import { FolderEntity } from "./entities/folder.entity";
 import { TextFileChangeEntity } from "./entities/text-file-change.entity";
+import { UpdateFileAdminOnly } from "./dto/update-file-admin-only";
 
 type StorageItem = FolderEntity | FileEntity;
 
@@ -69,6 +70,13 @@ export class StorageService {
     }
 
     return file;
+  }
+
+  async updateFileAdminOnly(id: number, dto: UpdateFileAdminOnly) {
+     const file = await this.getFileById(id);
+
+     file.adminOnly = dto.adminOnly;
+     return await this.filesRepository.save(file);
   }
 
   async updateTextFileContent(id: number, dto: UpdateTextFileDto): Promise<FileEntity> {
@@ -142,4 +150,6 @@ export class StorageService {
       return left.name.localeCompare(right.name, "ru");
     });
   }
+
+
 }

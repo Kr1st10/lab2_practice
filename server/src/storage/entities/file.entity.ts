@@ -47,4 +47,7 @@ export class FileEntity {
 
   @Column({ type: "integer", nullable: true })
   folderId: number | null;
+
+  @Column({ default: false })
+  adminOnly: boolean;
 }

@@ -5,9 +5,12 @@ import { FolderEntity } from "./entities/folder.entity";
 import { TextFileChangeEntity } from "./entities/text-file-change.entity";
 import { StorageController } from "./storage.controller";
 import { StorageService } from "./storage.service";
+import { AuthModule } from "src/auth/auth.module";
 
 @Module({
-  imports: [TypeOrmModule.forFeature([FolderEntity, FileEntity, TextFileChangeEntity])],
+  imports: [
+    AuthModule,
+    TypeOrmModule.forFeature([FolderEntity, FileEntity, TextFileChangeEntity])],
   controllers: [StorageController],
   providers: [StorageService]
 })
